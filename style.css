@@ -1,0 +1,151 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.game-container {
+    position: relative;
+    width: 800px;
+    height: 300px;
+    background-color: #f7f7f7;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.score {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    z-index: 100;
+}
+
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    z-index: 200;
+    display: none;
+}
+
+.game-over h2 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.game-over p {
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+#restart-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#restart-btn:hover {
+    background-color: #45a049;
+}
+
+.game {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #f7f7f7;
+    overflow: hidden;
+}
+
+.kitty {
+    position: absolute;
+    bottom: 10px;
+    left: 50px;
+    width: 60px;
+    height: 60px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="55" r="35" fill="%23FFB6C1"/><polygon points="20,40 30,10 40,35" fill="%23FFB6C1"/><polygon points="60,35 70,10 80,40" fill="%23FFB6C1"/><circle cx="38" cy="50" r="5" fill="black"/><circle cx="62" cy="50" r="5" fill="black"/><ellipse cx="50" cy="62" rx="4" ry="3" fill="%23FF69B4"/><path d="M42 68 Q50 75 58 68" stroke="black" stroke-width="2" fill="none"/><line x1="25" y1="55" x2="10" y2="50" stroke="black" stroke-width="1.5"/><line x1="25" y1="60" x2="10" y2="62" stroke="black" stroke-width="1.5"/><line x1="75" y1="55" x2="90" y2="50" stroke="black" stroke-width="1.5"/><line x1="75" y1="60" x2="90" y2="62" stroke="black" stroke-width="1.5"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: transform 0.1s ease;
+}
+
+.kitty.jump {
+    animation: jump 0.5s ease-out;
+}
+
+@keyframes jump {
+    0% {
+        bottom: 10px;
+    }
+    40% {
+        bottom: 150px;
+    }
+    100% {
+        bottom: 10px;
+    }
+}
+
+.obstacle {
+    position: absolute;
+    bottom: 10px;
+    width: 30px;
+    height: 50px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 100"><rect x="10" y="50" width="40" height="50" fill="%23C4A484"/><polygon points="30,50 5,50 30,20" fill="%2390EE90"/><polygon points="30,50 55,50 30,20" fill="%2398FB98"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 10px;
+    background: repeating-linear-gradient(
+        90deg,
+        #333 0px,
+        #333 20px,
+        #555 20px,
+        #555 40px
+    );
+    animation: groundMove 0.5s linear infinite;
+}
+
+@keyframes groundMove {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: -40px 0;
+    }
+}
+
+.cloud {
+    position: absolute;
+    width: 60px;
+    height: 30px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><ellipse cx="30" cy="30" rx="25" ry="15" fill="white"/><ellipse cx="50" cy="25" rx="20" ry="15" fill="white"/><ellipse cx="70" cy="30" rx="25" ry="15" fill="white"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+}
